@@ -1,316 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEOUL MICHELIN GUIDE</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            color: #222;
-            background: #fff;
-        }
-
-        /* HEADER */
-        header {
-            height: 80px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 8%;
-            border-bottom: 1px solid #eee;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .logo span {
-            color: #c8102e;
-        }
-
-        nav {
-            display: flex;
-            gap: 35px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #222;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #c8102e;
-        }
-
-        /* HERO */
-        .hero {
-            height: 580px;
-            background:
-                linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.48)),
-                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800")
-                center/cover;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 20px;
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            letter-spacing: 5px;
-            margin-bottom: 25px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            line-height: 1.8;
-        }
-
-        .hero button {
-            margin-top: 35px;
-            padding: 15px 35px;
-            border: 1px solid white;
-            background: transparent;
-            color: white;
-            cursor: pointer;
-            font-size: 15px;
-            transition: 0.3s;
-        }
-
-        .hero button:hover {
-            background: white;
-            color: black;
-        }
-
-        /* INTRO */
-        .intro {
-            text-align: center;
-            padding: 90px 20px;
-        }
-
-        .intro h2 {
-            font-size: 32px;
-            margin-bottom: 25px;
-        }
-
-        .intro p {
-            color: #666;
-            line-height: 2;
-        }
-
-        /* RESTAURANTS */
-        .restaurants {
-            background: #f7f7f7;
-            padding: 80px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .section-title p {
-            color: #777;
-        }
-
-        .restaurant-list {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .restaurant-card {
-            background: white;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
-        .restaurant-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .restaurant-card img {
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-        }
-
-        .restaurant-info {
-            padding: 25px;
-        }
-
-        .restaurant-info h3 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .restaurant-info p {
-            font-size: 14px;
-            color: #777;
-            line-height: 1.7;
-        }
-
-        .tag {
-            display: inline-block;
-            margin-top: 15px;
-            color: #c8102e;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 35px;
-            font-size: 13px;
-        }
-
-        /* MOBILE */
-        @media (max-width: 768px) {
-            header {
-                padding: 0 5%;
-            }
-
-            nav {
-                gap: 12px;
-            }
-
-            nav a {
-                font-size: 11px;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-            .restaurant-list {
-                grid-template-columns: 1fr;
-            }
-
-            .intro h2,
-            .section-title h2 {
-                font-size: 25px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="미쉐린 가이드 서울·부산 2026 스타 레스토랑을 등급과 도시별로 찾아보는 학생 프로젝트">
+<title>KOREA MICHELIN GUIDE | 2026 서울·부산 스타 레스토랑</title>
+<style>
+:root{--red:#c8102e;--ink:#232323;--muted:#717171;--paper:#f7f7f7;--line:#e7e7e7;--gold:#c09b51}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:white}button,input,select{font:inherit}a{color:inherit;text-decoration:none}
+header{height:80px;display:flex;justify-content:space-between;align-items:center;padding:0 8%;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}.logo span{color:var(--red)}nav{display:flex;gap:29px;font-size:13px;font-weight:700}nav a:hover{color:var(--red)}
+.hero{min-height:450px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.58)),url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800") center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:50px 16px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:3px;margin:0 0 20px;color:#ead8b1}.hero h1{font-size:clamp(32px,5vw,56px);letter-spacing:2px;margin:0 0 22px}.hero p{font-size:17px;line-height:1.9;margin:0}.hero a{display:inline-block;margin-top:29px;padding:14px 30px;border:1px solid #fff;font-size:13px;font-weight:700}.hero a:hover{background:#fff;color:#222}
+.intro{text-align:center;padding:76px 8%;max-width:1000px;margin:auto}.intro h2{font-size:30px;margin:0 0 18px}.intro p{line-height:1.9;color:var(--muted);margin:0}.guide-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}.level{border:1px solid var(--line);border-radius:7px;padding:23px 13px}.level strong{font-size:21px;color:var(--red);display:block;margin-bottom:10px}.level p{font-size:13px}
+.restaurants{background:var(--paper);padding:75px 8% 95px}.section-title{text-align:center;margin-bottom:30px}.section-title h2{font-size:32px;margin:0 0 13px}.section-title p{font-size:14px;color:var(--muted);line-height:1.7}
+.filters{max-width:1150px;margin:0 auto 26px;display:flex;flex-direction:column;gap:15px}.star-buttons{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.star-buttons button{background:#fff;color:#333;padding:11px 17px;border:1px solid #ddd;border-radius:50px;cursor:pointer;font-size:14px}.star-buttons button.active{background:var(--red);color:#fff;border-color:var(--red)}.star-buttons button:hover:not(.active){border-color:var(--red)}.filter-fields{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.filter-fields input,.filter-fields select{padding:13px 15px;border:1px solid #d9d9d9;border-radius:6px;background:#fff;outline-offset:2px}.filter-fields input{width:min(100%,360px)}.result-summary{text-align:center;color:#777;font-size:13px;margin-top:3px}
+.restaurant-list{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.restaurant-card{background:#fff;overflow:hidden;border-radius:8px;box-shadow:0 2px 9px rgba(0,0,0,.03);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.restaurant-card:hover{transform:translateY(-5px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card-art{height:147px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#211d1e,#473b3b);color:white}.card-art.level-3{background:linear-gradient(135deg,#312725,#6c4a36)}.card-art.level-2{background:linear-gradient(135deg,#24252b,#4e5560)}.card-art .stars{font-size:30px;letter-spacing:3px;color:#f1cc83}.card-art small{font-size:10px;letter-spacing:2px;opacity:.8}.restaurant-info{padding:22px;flex:1;display:flex;flex-direction:column}.restaurant-info h3{font-size:21px;margin:8px 0 10px}.restaurant-info p{font-size:14px;color:var(--muted);line-height:1.7;margin:0;flex:1}.location{font-size:12px;color:#666;margin-bottom:3px}.tag{display:inline-block;color:var(--red);font-size:12px;font-weight:700}.card-bottom{margin-top:18px;border-top:1px solid #eee;padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.card-bottom span{font-size:12px;color:#777}.detail-button{background:transparent;color:var(--red);border:0;padding:0;cursor:pointer;font-weight:700;font-size:13px}.empty{text-align:center;grid-column:1/-1;padding:40px 20px;color:#777}
+.note{text-align:center;color:#777;font-size:12px;line-height:1.8;max-width:800px;margin:32px auto 0}footer{background:#222;color:#eee;text-align:center;padding:35px 20px;font-size:12px;line-height:1.9}footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.modal{border:0;border-radius:12px;padding:0;max-width:min(95vw,520px);width:100%;box-shadow:0 20px 80px #0004}.modal::backdrop{background:#0009}.modal-body{padding:30px}.modal-top{display:flex;justify-content:space-between;gap:20px}.modal-top button{font-size:25px;border:0;background:transparent;cursor:pointer}.modal h2{font-size:28px;margin:5px 0 8px}.modal .modal-star{color:var(--red);font-weight:700}.modal .modal-meta{color:#666;margin:13px 0}.modal .modal-text{line-height:1.9;margin:16px 0 22px}.modal .more-link{display:inline-block;background:var(--red);color:#fff;padding:12px 18px;border-radius:4px;font-size:13px}.modal .modal-source{font-size:12px;color:#777;margin-top:16px;line-height:1.7}
+@media(max-width:950px){.restaurant-list{grid-template-columns:repeat(2,minmax(0,1fr))}header,.restaurants{padding-left:5%;padding-right:5%}}@media(max-width:610px){header{padding:0 16px;height:70px;gap:8px}.logo{font-size:16px;letter-spacing:0}nav{gap:12px;font-size:11px}.intro{padding:55px 18px}.intro h2,.section-title h2{font-size:25px}.guide-levels{grid-template-columns:1fr}.restaurants{padding:55px 15px}.restaurant-list{grid-template-columns:1fr}.hero{min-height:390px}.hero p{font-size:15px}.filter-fields input{width:100%}.filter-fields select{width:100%}}
+</style>
+<script src="./restaurants.js" defer></script>
+<script defer>
+// 필터/검색과 카드 렌더링. restaurants.js가 먼저 로딩됩니다.
+document.addEventListener('DOMContentLoaded',()=>{
+ const records=window.RESTAURANTS||[];
+ const list=document.querySelector('#restaurantList');
+ const buttons=[...document.querySelectorAll('.star-buttons button')];
+ const city=document.querySelector('#cityFilter');
+ const search=document.querySelector('#searchInput');
+ const count=document.querySelector('#resultSummary');
+ const modal=document.querySelector('#restaurantModal');
+ const closeButton=document.querySelector('#closeModal');
+ let selectedStar='all';
+ const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){
+  const term=search.value.trim().toLocaleLowerCase('ko-KR');
+  const filtered=records.filter(r=>
+    (selectedStar==='all'||r.stars===Number(selectedStar)) &&
+    (city.value==='all'||r.city===city.value) &&
+    (`${r.name} ${r.city} ${r.cuisine} ${r.description}`).toLocaleLowerCase('ko-KR').includes(term)
+  );
+  count.textContent=`총 ${records.length}곳 중 ${filtered.length}곳 표시 · 2026년 선정 기준`;
+  list.innerHTML=filtered.length ? filtered.map(r=>{
+    const i=records.indexOf(r);
+    const name=escapeHTML(r.name),cityName=escapeHTML(r.city),cuisine=escapeHTML(r.cuisine),desc=escapeHTML(r.description);
+    return `<article class="restaurant-card">
+       <div class="card-art level-${r.stars}" aria-label="미쉐린 ${r.stars}스타"><div class="stars" aria-hidden="true">${'★'.repeat(r.stars)}</div><small>MICHELIN ${r.stars} STAR</small></div>
+       <div class="restaurant-info"><span class="tag">${r.stars} STAR · ${cityName}</span><h3>${name}</h3><p>${desc}</p>
+       <div class="card-bottom"><span>${cuisine}</span><button class="detail-button" type="button" data-index="${i}" aria-label="${name} 소개 자세히 보기">자세히 보기 →</button></div></div></article>`;
+  }).join('') : '<div class="empty">검색 결과가 없습니다. 필터를 다시 선택해 주세요.</div>';
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+    selectedStar=b.dataset.star;
+    buttons.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
+    render();
+ }));
+ city.addEventListener('change',render);
+ search.addEventListener('input',render);
+ list.addEventListener('click',e=>{
+  const b=e.target.closest('[data-index]');if(!b)return;
+  const r=records[Number(b.dataset.index)];if(!r)return;
+  document.querySelector('#modalName').textContent=r.name;
+  document.querySelector('#modalStar').textContent='★'.repeat(r.stars)+` · 미쉐린 ${r.stars}스타`;
+  document.querySelector('#modalMeta').textContent=`${r.city} · ${r.cuisine}`;
+  document.querySelector('#modalText').textContent=r.description;
+  const a=document.querySelector('#modalLink');a.href=r.guide;a.textContent=r.guide.includes('/article/')?'2026 미쉐린 선정 목록 보기 ↗':'미쉐린 공식 소개 보기 ↗';
+  if(typeof modal.showModal==='function')modal.showModal();
+ });
+ closeButton.addEventListener('click',()=>modal.close());
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+ render();
+});
+</script>
 </head>
-
 <body>
-
-    <!-- HEADER -->
-    <header>
-        <div class="logo">
-            SEOUL <span>MICHELIN</span>
-        </div>
-
-        <nav>
-            <a href="#home">HOME</a>
-            <a href="#about">ABOUT</a>
-            <a href="#restaurants">RESTAURANTS</a>
-        </nav>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <h1>SEOUL MICHELIN GUIDE</h1>
-
-        <p>
-            Discover the Taste of Seoul<br>
-            서울의 특별한 미식 여행을 시작하세요.
-        </p>
-
-        <button onclick="location.href='#restaurants'">
-            EXPLORE RESTAURANTS
-        </button>
-    </section>
-
-    <!-- INTRO -->
-    <section class="intro" id="about">
-        <h2>ABOUT SEOUL MICHELIN</h2>
-
-        <p>
-            서울의 다채로운 미식 세계를 소개합니다.<br>
-            전통과 현대가 공존하는 서울의 특별한 레스토랑을 만나보세요.<br>
-            새로운 맛과 경험이 여러분을 기다립니다.
-        </p>
-    </section>
-
-    <!-- RESTAURANTS -->
-    <section class="restaurants" id="restaurants">
-
-        <div class="section-title">
-            <h2>FEATURED RESTAURANTS</h2>
-            <p>서울의 특별한 레스토랑을 만나보세요.</p>
-        </div>
-
-        <div class="restaurant-list">
-
-            <div class="restaurant-card">
-                <img
-                    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800"
-                    alt="파인다이닝 음식">
-                <div class="restaurant-info">
-                    <h3>RESTAURANT 01</h3>
-                    <p>서울의 특별한 미식 경험을 제공하는 레스토랑입니다.</p>
-                    <span class="tag">SEOUL · FINE DINING</span>
-                </div>
-            </div>
-
-            <div class="restaurant-card">
-                <img
-                    src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800"
-                    alt="레스토랑 내부">
-                <div class="restaurant-info">
-                    <h3>RESTAURANT 02</h3>
-                    <p>독창적인 요리와 감각적인 공간을 경험해 보세요.</p>
-                    <span class="tag">SEOUL · MODERN CUISINE</span>
-                </div>
-            </div>
-
-            <div class="restaurant-card">
-                <img
-                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
-                    alt="고급 요리">
-                <div class="restaurant-info">
-                    <h3>RESTAURANT 03</h3>
-                    <p>서울의 다양한 식문화와 새로운 맛을 소개합니다.</p>
-                    <span class="tag">SEOUL · GASTRONOMY</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>SEOUL MICHELIN GUIDE</p>
-        <p>© 2026 SEOUL MICHELIN GUIDE PROJECT</p>
-    </footer>
-
+<header><a class="logo" href="#home">KOREA <span>MICHELIN</span></a><nav><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#restaurants">RESTAURANTS</a></nav></header>
+<section class="hero" id="home"><p class="eyebrow">2026 SEOUL & BUSAN SELECTION</p><h1>KOREA MICHELIN GUIDE</h1><p>Discover the Taste of Korea<br>한국의 미쉐린 스타 레스토랑을 만나보세요.</p><a href="#restaurants">EXPLORE RESTAURANTS</a></section>
+<section class="intro" id="about"><h2>ABOUT MICHELIN STARS</h2><p>미쉐린 가이드는 요리의 완성도를 기준으로 레스토랑을 평가합니다.<br>2026 서울·부산 에디션의 미쉐린 스타 레스토랑을 등급별로 살펴보세요.</p><div class="guide-levels"><div class="level"><strong>★★★ 3 STAR</strong><p>특별한 미식 경험을 위해 여행할 가치가 있는 곳</p></div><div class="level"><strong>★★ 2 STAR</strong><p>요리가 훌륭해 멀리 찾아갈 만한 곳</p></div><div class="level"><strong>★ 1 STAR</strong><p>훌륭한 요리를 선보이는 곳</p></div></div></section>
+<section class="restaurants" id="restaurants"><div class="section-title"><h2>MICHELIN STAR RESTAURANTS</h2><p>스타 등급과 도시를 선택하거나 음식점 이름·요리 종류로 검색해 보세요.</p></div>
+<div class="filters"><div class="star-buttons" role="group" aria-label="미쉐린 스타 등급"><button type="button" data-star="all" class="active" aria-pressed="true">전체 보기</button><button type="button" data-star="3" aria-pressed="false">★★★ 3스타</button><button type="button" data-star="2" aria-pressed="false">★★ 2스타</button><button type="button" data-star="1" aria-pressed="false">★ 1스타</button></div><div class="filter-fields"><input type="search" id="searchInput" placeholder="음식점 이름 또는 요리 검색" aria-label="음식점 검색"><select id="cityFilter" aria-label="도시 선택"><option value="all">서울 · 부산 전체</option><option value="서울">서울</option><option value="부산">부산</option></select></div><p class="result-summary" id="resultSummary" aria-live="polite"></p></div>
+<div class="restaurant-list" id="restaurantList"><p class="empty">음식점 정보를 불러오는 중입니다.</p></div>
+<p class="note">자료 기준: 미쉐린 가이드 서울 & 부산 2026 (2026년 3월 5일 발표). 공식 미쉐린 가이드가 운영하는 사이트가 아닌 수업용 프로젝트입니다. 소개 글은 요리 유형과 공개 자료를 바탕으로 작성한 요약이며 공식 평가 문구를 인용한 것이 아닙니다. 그린 스타는 별도의 지속가능성 관련 구분으로 이 목록에 중복 표시하지 않았습니다.</p></section>
+<footer><strong>KOREA MICHELIN GUIDE · STUDENT PROJECT</strong><div>© 2026 학습용 팀 프로젝트</div><div>자료 출처: <a href="https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026" target="_blank" rel="noopener noreferrer">미쉐린 가이드 서울 & 부산 2026 공식 선정 목록</a></div></footer>
+<dialog class="modal" id="restaurantModal"><div class="modal-body"><div class="modal-top"><div><div class="modal-star" id="modalStar"></div><h2 id="modalName"></h2></div><button id="closeModal" type="button" aria-label="소개창 닫기">×</button></div><p class="modal-meta" id="modalMeta"></p><p class="modal-text" id="modalText"></p><a class="more-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">미쉐린 공식 자료 보기 ↗</a><p class="modal-source">음식점별 자세한 소개가 연결되지 않은 경우 2026년 공식 선정 목록으로 이동합니다.</p></div></dialog>
 </body>
 </html>
