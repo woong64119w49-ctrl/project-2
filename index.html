@@ -20,12 +20,51 @@ header{height:80px;display:flex;justify-content:space-between;align-items:center
 .note{text-align:center;color:#777;font-size:12px;line-height:1.8;max-width:800px;margin:32px auto 0}footer{background:#222;color:#eee;text-align:center;padding:35px 20px;font-size:12px;line-height:1.9}footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .modal{border:0;border-radius:12px;padding:0;max-width:min(95vw,520px);width:100%;box-shadow:0 20px 80px #0004}.modal::backdrop{background:#0009}.modal-body{padding:30px}.modal-top{display:flex;justify-content:space-between;gap:20px}.modal-top button{font-size:25px;border:0;background:transparent;cursor:pointer}.modal h2{font-size:28px;margin:5px 0 8px}.modal .modal-star{color:var(--red);font-weight:700}.modal .modal-meta{color:#666;margin:13px 0}.modal .modal-text{line-height:1.9;margin:16px 0 22px}.modal .more-link{display:inline-block;background:var(--red);color:#fff;padding:12px 18px;border-radius:4px;font-size:13px}.modal .modal-source{font-size:12px;color:#777;margin-top:16px;line-height:1.7}
 @media(max-width:950px){.restaurant-list{grid-template-columns:repeat(2,minmax(0,1fr))}header,.restaurants{padding-left:5%;padding-right:5%}}@media(max-width:610px){header{padding:0 16px;height:70px;gap:8px}.logo{font-size:16px;letter-spacing:0}nav{gap:12px;font-size:11px}.intro{padding:55px 18px}.intro h2,.section-title h2{font-size:25px}.guide-levels{grid-template-columns:1fr}.restaurants{padding:55px 15px}.restaurant-list{grid-template-columns:1fr}.hero{min-height:390px}.hero p{font-size:15px}.filter-fields input{width:100%}.filter-fields select{width:100%}}
+
+/* 음식 사진이 표시되는 레스토랑 카드 */
+.card-media{height:205px;position:relative;overflow:hidden;background:#282422}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.restaurant-card:hover .card-media img{transform:scale(1.055)}
+.card-media .photo-label{position:absolute;bottom:13px;right:13px;z-index:1;padding:5px 10px;font-size:11px;border-radius:20px;background:rgba(17,17,17,.75);color:#fff}
+.card-media .star-ribbon{position:absolute;top:13px;left:13px;z-index:1;padding:6px 11px;font-size:14px;letter-spacing:1px;border-radius:6px;background:rgba(24,21,22,.82);color:#f6d58b;font-weight:bold}
+.card-media .fallback-text{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#f6d58b;text-align:center}
+.card-media.no-image img{display:none}
+.card-media.no-image .fallback-text{display:flex}
+.card-media .fallback-text b{font-size:29px}
+.modal-photo{position:relative;height:190px;background:#282422;overflow:hidden}
+.modal-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.modal-photo.no-image{display:none}
+.modal-photo-label{position:absolute;bottom:10px;right:12px;background:#121212ad;color:white;padding:5px 10px;border-radius:20px;font-size:11px}
+.photo-credit{text-align:center;color:#858585;font-size:11px;line-height:1.7;max-width:900px;margin:10px auto 0}
+@media(max-width:610px){.card-media{height:215px}.modal-photo{height:170px}}
 </style>
 <script src="./restaurants.js" defer></script>
 <script defer>
 // 필터/검색과 카드 렌더링. restaurants.js가 먼저 로딩됩니다.
 document.addEventListener('DOMContentLoaded',()=>{
  const records=window.RESTAURANTS||[];
+
+// 이 사진들은 실제 레스토랑의 메뉴 사진이 아닌 예시 이미지입니다.
+// 사용할 수 있는 실제 음식점 사진을 확보했다면 restaurants.js의 해당 항목에
+// "image": "images/파일명.jpg" 를 추가하여 교체할 수 있습니다.
+const samplePhotos = [
+ {url:'https://images.unsplash.com/photo-1695555438641-7ccdace35d78?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/EHgbqnDiI-U'},
+ {url:'https://images.unsplash.com/photo-1616671285410-2a676a9a433d?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/s/photos/fine-dining-chef'},
+ {url:'https://images.unsplash.com/photo-1759108834334-0d843f33cf0b?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/nnLt31e3yVg'},
+ {url:'https://images.unsplash.com/photo-1695554520893-af6ba4bd372c?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/HvODpi-dZ-A'},
+ {url:'https://images.unsplash.com/photo-1753871486322-3a006a71e9b7?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/qtCky1ikayM'},
+ {url:'https://images.unsplash.com/photo-1761095596755-99ba58997720?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/hrlBBk2ILXM'},
+ {url:'https://images.unsplash.com/photo-1779738193005-c4b3ac8ef870?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/KcWmCDfpM4M'},
+ {url:'https://images.unsplash.com/photo-1750943082458-96205a2111ef?auto=format&fit=crop&w=960&q=80',source:'https://unsplash.com/photos/ATygfieej7o'}
+];
+function photoFor(r,i){
+ // 로컬 이미지를 사용하려면 본인이 사용 권한을 가진 사진만 등록해 주세요.
+ if(typeof r.image==='string' && /^\.?\/?images\/[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(r.image)){
+   return {url:r.image,source:'',sample:false};
+ }
+ return {...samplePhotos[i % samplePhotos.length], sample:true};
+}
+
  const list=document.querySelector('#restaurantList');
  const buttons=[...document.querySelectorAll('.star-buttons button')];
  const city=document.querySelector('#cityFilter');
@@ -46,8 +85,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   list.innerHTML=filtered.length ? filtered.map(r=>{
     const i=records.indexOf(r);
     const name=escapeHTML(r.name),cityName=escapeHTML(r.city),cuisine=escapeHTML(r.cuisine),desc=escapeHTML(r.description);
+    const photo=photoFor(r,i);
     return `<article class="restaurant-card">
-       <div class="card-art level-${r.stars}" aria-label="미쉐린 ${r.stars}스타"><div class="stars" aria-hidden="true">${'★'.repeat(r.stars)}</div><small>MICHELIN ${r.stars} STAR</small></div>
+       <div class="card-media" aria-label="미쉐린 ${r.stars}스타 레스토랑 카드 이미지">
+         <img loading="lazy" decoding="async" src="${escapeHTML(photo.url)}" alt="${name} 소개 카드의 ${photo.sample?'참고용 음식 사진':'등록된 음식점 사진'}">
+         <span class="star-ribbon" aria-label="${r.stars}스타">${'★'.repeat(r.stars)}</span>
+         <span class="photo-label">${photo.sample?'예시 이미지':'등록 사진'}</span>
+         <div class="fallback-text"><b>${'★'.repeat(r.stars)}</b>MICHELIN ${r.stars} STAR</div>
+       </div>
        <div class="restaurant-info"><span class="tag">${r.stars} STAR · ${cityName}</span><h3>${name}</h3><p>${desc}</p>
        <div class="card-bottom"><span>${cuisine}</span><button class="detail-button" type="button" data-index="${i}" aria-label="${name} 소개 자세히 보기">자세히 보기 →</button></div></div></article>`;
   }).join('') : '<div class="empty">검색 결과가 없습니다. 필터를 다시 선택해 주세요.</div>';
@@ -61,7 +106,14 @@ document.addEventListener('DOMContentLoaded',()=>{
  search.addEventListener('input',render);
  list.addEventListener('click',e=>{
   const b=e.target.closest('[data-index]');if(!b)return;
-  const r=records[Number(b.dataset.index)];if(!r)return;
+  const i=Number(b.dataset.index),r=records[i];if(!r)return;
+  const photo=photoFor(r,i);
+  const mp=document.querySelector('#modalPhoto');
+  mp.classList.remove('no-image');
+  const mi=document.querySelector('#modalPhotoImg');
+  mi.src=photo.url;
+  mi.alt=photo.sample?'참고용 음식 사진':`${r.name} 음식점 등록 사진`;
+  document.querySelector('#modalPhotoLabel').textContent=photo.sample?'예시 이미지 · 실제 음식점 사진 아님':'등록 사진';
   document.querySelector('#modalName').textContent=r.name;
   document.querySelector('#modalStar').textContent='★'.repeat(r.stars)+` · 미쉐린 ${r.stars}스타`;
   document.querySelector('#modalMeta').textContent=`${r.city} · ${r.cuisine}`;
@@ -69,6 +121,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   const a=document.querySelector('#modalLink');a.href=r.guide;a.textContent=r.guide.includes('/article/')?'2026 미쉐린 선정 목록 보기 ↗':'미쉐린 공식 소개 보기 ↗';
   if(typeof modal.showModal==='function')modal.showModal();
  });
+ // 사진 요청이 실패하면 원래 스타 등급 배경을 대신 표시합니다.
+ list.addEventListener('error',e=>{
+   if(e.target.tagName==='IMG' && e.target.closest('.card-media')){
+     e.target.parentElement.classList.add('no-image');
+   }
+ },true);
+ document.querySelector('#modalPhotoImg').addEventListener('error',()=>document.querySelector('#modalPhoto').classList.add('no-image'));
  closeButton.addEventListener('click',()=>modal.close());
  modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
  render();
@@ -82,9 +141,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section class="restaurants" id="restaurants"><div class="section-title"><h2>MICHELIN STAR RESTAURANTS</h2><p>스타 등급과 도시를 선택하거나 음식점 이름·요리 종류로 검색해 보세요.</p></div>
 <div class="filters"><div class="star-buttons" role="group" aria-label="미쉐린 스타 등급"><button type="button" data-star="all" class="active" aria-pressed="true">전체 보기</button><button type="button" data-star="3" aria-pressed="false">★★★ 3스타</button><button type="button" data-star="2" aria-pressed="false">★★ 2스타</button><button type="button" data-star="1" aria-pressed="false">★ 1스타</button></div><div class="filter-fields"><input type="search" id="searchInput" placeholder="음식점 이름 또는 요리 검색" aria-label="음식점 검색"><select id="cityFilter" aria-label="도시 선택"><option value="all">서울 · 부산 전체</option><option value="서울">서울</option><option value="부산">부산</option></select></div><p class="result-summary" id="resultSummary" aria-live="polite"></p></div>
 <div class="restaurant-list" id="restaurantList"><p class="empty">음식점 정보를 불러오는 중입니다.</p></div>
+<p class="photo-credit">사진: Unsplash 무료 사진(음식점별 예시 이미지). 실제 레스토랑의 메뉴 또는 인테리어를 촬영한 사진이 아니며, 동일한 참고 사진이 여러 카드에 사용될 수 있습니다. 사진 출처는 동봉된 「사진출처.txt」를 확인하세요.</p>
 <p class="note">자료 기준: 미쉐린 가이드 서울 & 부산 2026 (2026년 3월 5일 발표). 공식 미쉐린 가이드가 운영하는 사이트가 아닌 수업용 프로젝트입니다. 소개 글은 요리 유형과 공개 자료를 바탕으로 작성한 요약이며 공식 평가 문구를 인용한 것이 아닙니다. 그린 스타는 별도의 지속가능성 관련 구분으로 이 목록에 중복 표시하지 않았습니다.</p></section>
 <footer><strong>KOREA MICHELIN GUIDE · STUDENT PROJECT</strong><div>© 2026 학습용 팀 프로젝트</div><div>자료 출처: <a href="https://guide.michelin.com/kr/ko/article/michelin-guide-ceremony/all-the-stars-michelin-guide-seoul-busan-2026" target="_blank" rel="noopener noreferrer">미쉐린 가이드 서울 & 부산 2026 공식 선정 목록</a></div></footer>
-<dialog class="modal" id="restaurantModal"><div class="modal-body"><div class="modal-top"><div><div class="modal-star" id="modalStar"></div><h2 id="modalName"></h2></div><button id="closeModal" type="button" aria-label="소개창 닫기">×</button></div><p class="modal-meta" id="modalMeta"></p><p class="modal-text" id="modalText"></p><a class="more-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">미쉐린 공식 자료 보기 ↗</a><p class="modal-source">음식점별 자세한 소개가 연결되지 않은 경우 2026년 공식 선정 목록으로 이동합니다.</p></div></dialog>
+<dialog class="modal" id="restaurantModal"><div class="modal-photo" id="modalPhoto"><img id="modalPhotoImg" alt=""><span class="modal-photo-label" id="modalPhotoLabel">예시 이미지</span></div><div class="modal-body"><div class="modal-top"><div><div class="modal-star" id="modalStar"></div><h2 id="modalName"></h2></div><button id="closeModal" type="button" aria-label="소개창 닫기">×</button></div><p class="modal-meta" id="modalMeta"></p><p class="modal-text" id="modalText"></p><a class="more-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">미쉐린 공식 자료 보기 ↗</a><p class="modal-source">음식점별 자세한 소개가 연결되지 않은 경우 2026년 공식 선정 목록으로 이동합니다.</p></div></dialog>
 </body>
 </html>
----git hub 연결 테스트---
