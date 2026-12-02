@@ -625,7 +625,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                     <div class="card-image">
                         <img
-                            src="${samplePhotos[photoIndex]}"
+                            src="${escapeHTML(r.image || samplePhotos[photoIndex])}"
                             alt="${name} 참고용 음식 사진"
                             loading="lazy">
 
