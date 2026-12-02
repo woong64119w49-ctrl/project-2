@@ -98,3 +98,6 @@ detailUpgradeCSS("#detailStars {font-size:24px;letter-spacing:4px;font-weight:bo
 
 
 detailUpgradeCSS("#detailCity,#detailCuisine,#detailPrice {background:#f5f5f5;padding:10px;margin:5px 0;border-radius:6px;}#detailDescription{margin:12px 0;}");
+
+
+detailUpgradeCSS("@media(max-width:600px){dialog:has(#detailName){width:95%!important;padding:15px!important;}#detailImage{max-height:180px;}#detailName{font-size:22px;}}");
