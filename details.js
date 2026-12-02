@@ -89,3 +89,6 @@ detailUpgradeCSS(".restaurant-card {cursor:pointer;}");
 
 
 detailUpgradeCSS("#detailImage {max-height:240px;object-fit:cover;}");
+
+
+detailUpgradeCSS("#detailName {font-size:28px;margin:12px 0;}");
