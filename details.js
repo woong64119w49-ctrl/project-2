@@ -104,3 +104,13 @@ detailUpgradeCSS("@media(max-width:600px){dialog:has(#detailName){width:95%!impo
 
 
 detailUpgradeCSS("@keyframes detailFade{from{opacity:0;}to{opacity:1;}}@media(prefers-reduced-motion:no-preference){dialog[open]:has(#detailName){animation:detailFade .25s ease;}}");
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const image=document.getElementById("detailImage");
+    if(!image)return;
+    const note=document.createElement("p");
+    note.textContent="※ 참고용 음식 사진입니다.";
+    note.style.cssText="font-size:12px;color:#666;";
+    image.after(note);
+});
