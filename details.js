@@ -114,3 +114,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     note.style.cssText="font-size:12px;color:#666;";
     image.after(note);
 });
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const close=document.getElementById("closeDetail");
+    const dialog=close?.closest("dialog");
+    if(dialog)dialog.setAttribute("aria-labelledby","detailName");
+});
