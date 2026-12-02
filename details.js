@@ -86,3 +86,6 @@ function detailUpgradeCSS(css) {
     document.head.appendChild(style);
 }
 detailUpgradeCSS(".restaurant-card {cursor:pointer;}");
+
+
+detailUpgradeCSS("#detailImage {max-height:240px;object-fit:cover;}");
