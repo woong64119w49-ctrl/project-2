@@ -121,3 +121,22 @@ document.addEventListener("DOMContentLoaded",()=>{
     const dialog=close?.closest("dialog");
     if(dialog)dialog.setAttribute("aria-labelledby","detailName");
 });
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const list=document.getElementById("restaurantList");
+    if(!list)return;
+    function addButtons(){
+        list.querySelectorAll(".restaurant-info").forEach(info=>{
+            if(info.querySelector(".detail-button"))return;
+            const button=document.createElement("button");
+            button.type="button";
+            button.className="detail-button";
+            button.textContent="상세 정보 보기";
+            button.style.cssText="background:#c8102e;color:white;padding:12px;border:0;border-radius:5px;margin-top:10px;cursor:pointer;";
+            info.appendChild(button);
+        });
+    }
+    addButtons();
+    new MutationObserver(addButtons).observe(list,{childList:true,subtree:true});
+});
