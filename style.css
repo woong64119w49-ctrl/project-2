@@ -1,0 +1,118 @@
+
+/* =====================================
+   KOREA MICHELIN GUIDE 2026
+   Design Enhancement
+   ===================================== */
+
+/* 기본 설정 */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    line-height: 1.7;
+    letter-spacing: -0.3px;
+}
+
+/* 헤더 디자인 */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #eeeeee;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* 음식점 카드 */
+.restaurant-card {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+/* 음식점 이미지 */
+.restaurant-card img {
+    transition: transform 0.4s ease;
+}
+
+.restaurant-card:hover img {
+    transform: scale(1.04);
+}
+
+/* 버튼 디자인 */
+button {
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.92);
+}
+
+/* 입력창 디자인 */
+input,
+select {
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 11px 14px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #c8102e;
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+}
+
+/* 푸터 디자인 */
+footer {
+    border-top: 1px solid #eeeeee;
+    background: #fafafa;
+    padding: 35px 20px;
+    color: #555555;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+    .restaurant-card {
+        border-radius: 10px;
+    }
+
+    header {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.restaurant-card {
+    animation: fadeIn 0.5s ease both;
+}
