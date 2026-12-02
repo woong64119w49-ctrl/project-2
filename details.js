@@ -101,3 +101,6 @@ detailUpgradeCSS("#detailCity,#detailCuisine,#detailPrice {background:#f5f5f5;pa
 
 
 detailUpgradeCSS("@media(max-width:600px){dialog:has(#detailName){width:95%!important;padding:15px!important;}#detailImage{max-height:180px;}#detailName{font-size:22px;}}");
+
+
+detailUpgradeCSS("@keyframes detailFade{from{opacity:0;}to{opacity:1;}}@media(prefers-reduced-motion:no-preference){dialog[open]:has(#detailName){animation:detailFade .25s ease;}}");
