@@ -92,3 +92,6 @@ detailUpgradeCSS("#detailImage {max-height:240px;object-fit:cover;}");
 
 
 detailUpgradeCSS("#detailName {font-size:28px;margin:12px 0;}");
+
+
+detailUpgradeCSS("#detailStars {font-size:24px;letter-spacing:4px;font-weight:bold;}");
