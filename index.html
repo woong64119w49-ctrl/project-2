@@ -6,6 +6,7 @@
 <meta name="description" content="미쉐린 가이드 서울 부산 2026 레스토랑 소개">
 <title>KOREA MICHELIN GUIDE 2026</title>
 
+<!-- 기본 페이지 디자인 및 레이아웃 스타일 -->
 <style>
 * {
     margin: 0;
@@ -413,7 +414,7 @@ footer a {
         KOREA <span>MICHELIN</span>
     </div>
 
-    <nav>
+    <nav aria-label="주요 메뉴">
         <a href="#home">HOME</a>
         <a href="#about">ABOUT</a>
         <a href="#restaurants">RESTAURANTS</a>
@@ -459,7 +460,7 @@ footer a {
     </div>
 </section>
 
-<section class="restaurants" id="restaurants">
+<section class="restaurants" id="restaurants" aria-label="음식점 검색 및 목록">
 
     <div class="section-title">
         <h2>MICHELIN STAR RESTAURANTS</h2>
@@ -479,16 +480,17 @@ footer a {
             <input
                 type="search"
                 id="searchInput"
-                placeholder="음식점 이름 또는 요리 검색">
+                placeholder="음식점 이름 또는 요리 검색"
+                aria-label="음식점 이름 또는 요리 검색">
 
-            <select id="cityFilter">
+            <select id="cityFilter" aria-label="지역 선택">
                 <option value="all">서울 · 부산 전체</option>
                 <option value="서울">서울</option>
                 <option value="부산">부산</option>
             </select>
         </div>
 
-        <p class="result-summary" id="resultSummary"></p>
+        <p class="result-summary" id="resultSummary" aria-live="polite"></p>
 
     </div>
 
