@@ -1,0 +1,81 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const restaurantList = document.getElementById("restaurantList");
+    const restaurants = window.RESTAURANTS || [];
+
+    if (!restaurantList) return;
+
+    const modal = document.createElement("dialog");
+
+    modal.style.cssText = `
+        position: fixed;
+        margin: auto;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        padding: 25px;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 0 0 100vmax rgba(0,0,0,0.6);
+        line-height: 1.8;
+    `;
+
+    modal.innerHTML = `
+        <img id="detailImage"
+             style="width:100%; border-radius:8px;">
+        <h2 id="detailName"></h2>
+        <p id="detailStars" style="color:#c8102e;"></p>
+        <p id="detailCity"></p>
+        <p id="detailCuisine"></p>
+        <p id="detailDescription"></p>
+        <p id="detailPrice"></p>
+        <br>
+        <button id="closeDetail"
+            style="background:#c8102e; color:white;
+            border:none; padding:12px 25px;
+            border-radius:5px; cursor:pointer;">
+            닫기
+        </button>
+    `;
+
+    document.body.appendChild(modal);
+
+    restaurantList.addEventListener("click", function (event) {
+        if (event.target.closest("a")) return;
+
+        const card = event.target.closest(".restaurant-card");
+
+        if (!card) return;
+
+        const name = card.querySelector("h3").textContent;
+
+        const restaurant = restaurants.find(function (item) {
+            return item.name === name;
+        });
+
+        if (!restaurant) return;
+
+        const image = card.querySelector("img");
+
+        document.getElementById("detailImage").src = image.src;
+        document.getElementById("detailImage").alt = name + " 참고용 사진";
+
+        document.getElementById("detailName").textContent = restaurant.name;
+        document.getElementById("detailStars").textContent = "★".repeat(restaurant.stars);
+        document.getElementById("detailCity").textContent = "지역: " + restaurant.city;
+        document.getElementById("detailCuisine").textContent = "요리 종류: " + restaurant.cuisine;
+        document.getElementById("detailDescription").textContent = restaurant.description;
+        document.getElementById("detailPrice").textContent = "가격: " + (restaurant.price || "매장 문의");
+
+        modal.showModal();
+    });
+
+    document.getElementById("closeDetail").addEventListener("click", function () {
+        modal.close();
+    });
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            modal.close();
+        }
+    });
+});
