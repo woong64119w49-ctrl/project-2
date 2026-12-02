@@ -79,3 +79,64 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+function detailUpgradeCSS(css) {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.appendChild(style);
+}
+detailUpgradeCSS(".restaurant-card {cursor:pointer;}");
+
+
+detailUpgradeCSS("#detailImage {max-height:240px;object-fit:cover;}");
+
+
+detailUpgradeCSS("#detailName {font-size:28px;margin:12px 0;}");
+
+
+detailUpgradeCSS("#detailStars {font-size:24px;letter-spacing:4px;font-weight:bold;}");
+
+
+detailUpgradeCSS("#detailCity,#detailCuisine,#detailPrice {background:#f5f5f5;padding:10px;margin:5px 0;border-radius:6px;}#detailDescription{margin:12px 0;}");
+
+
+detailUpgradeCSS("@media(max-width:600px){dialog:has(#detailName){width:95%!important;padding:15px!important;}#detailImage{max-height:180px;}#detailName{font-size:22px;}}");
+
+
+detailUpgradeCSS("@keyframes detailFade{from{opacity:0;}to{opacity:1;}}@media(prefers-reduced-motion:no-preference){dialog[open]:has(#detailName){animation:detailFade .25s ease;}}");
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const image=document.getElementById("detailImage");
+    if(!image)return;
+    const note=document.createElement("p");
+    note.textContent="※ 참고용 음식 사진입니다.";
+    note.style.cssText="font-size:12px;color:#666;";
+    image.after(note);
+});
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const close=document.getElementById("closeDetail");
+    const dialog=close?.closest("dialog");
+    if(dialog)dialog.setAttribute("aria-labelledby","detailName");
+});
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+    const list=document.getElementById("restaurantList");
+    if(!list)return;
+    function addButtons(){
+        list.querySelectorAll(".restaurant-info").forEach(info=>{
+            if(info.querySelector(".detail-button"))return;
+            const button=document.createElement("button");
+            button.type="button";
+            button.className="detail-button";
+            button.textContent="상세 정보 보기";
+            button.style.cssText="background:#c8102e;color:white;padding:12px;border:0;border-radius:5px;margin-top:10px;cursor:pointer;";
+            info.appendChild(button);
+        });
+    }
+    addButtons();
+    new MutationObserver(addButtons).observe(list,{childList:true,subtree:true});
+});
